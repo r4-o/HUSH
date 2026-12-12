@@ -1248,17 +1248,21 @@
   .wpq{margin:0 0 6px;border-radius:14px}
   .wlic{width:56px;height:56px;flex:none;border-radius:14px;display:grid;place-items:center;font-size:28px;background:rgba(var(--w),.08)}
   .wltx{min-width:0;display:flex;flex-direction:column;gap:3px}.wltx b{font-size:15px;word-break:break-all}.wltx span{font-size:12.5px;color:var(--muted);line-height:1.5}
-  .wvpl.web{aspect-ratio:auto;background:rgba(var(--w),.05);border:1px solid var(--edge);box-shadow:none}
-  .wweb{display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 14px 16px;text-align:center}
+  .wvpl.web{aspect-ratio:auto;background:rgba(var(--w),.05);border:1px solid var(--edge);box-shadow:none;margin-top:8px;border-radius:18px}
+  .wwfr{position:relative;flex:none;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#000;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+  .wwfr iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#000}
+  .wwcd{position:absolute;inset:0;display:none;place-items:center;background:rgba(0,0,0,.55);color:#fff;font-size:92px;font-weight:900;pointer-events:none;animation:wwPop .9s ease both}
+  .wwcd.on{display:grid}
+  .wweb{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 12px;text-align:center}
   .wwdom{font-size:13px;color:var(--muted);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .wweb .wwopen{width:auto;margin:0;padding:8px 18px;font-size:14px;border-radius:99px}
-  .wwclk{font-size:54px;font-weight:900;letter-spacing:1px;font-variant-numeric:tabular-nums;line-height:1.1;transition:color .3s}
+  .wwclk{font-size:34px;font-weight:900;letter-spacing:1px;font-variant-numeric:tabular-nums;line-height:1.1;transition:color .3s}
   .wweb.on .wwclk{color:var(--gold2)}
   .wwclk.cd{color:#ff6b6b;animation:wwPop .9s ease both}
   @keyframes wwPop{0%{transform:scale(1.6);opacity:0}25%{transform:scale(1);opacity:1}100%{transform:scale(.9);opacity:.7}}
   .wwhint{font-size:12.5px;color:var(--muted)}
   .wwbtns{display:flex;gap:10px;justify-content:center}
-  .wwbtns button{width:auto;margin:0;padding:10px 16px;border-radius:99px;font-size:15px;min-width:64px}
+  .wwbtns button{width:auto;margin:0;padding:9px 14px;border-radius:99px;font-size:14px;min-width:54px}
   .wwbtns .wwgo{min-width:120px}
   .wlpad{padding:4px 18px calc(env(safe-area-inset-bottom) + 18px);display:flex;flex-direction:column;gap:10px}
   .wlhint{margin:0;font-size:13.5px;color:var(--muted);line-height:1.6}
@@ -2326,6 +2330,7 @@ Firebase رفض الحذف: انشر القواعد الجديدة rules23|Fireb
 ⏸ وقف|⏸ Pause|⏸ Pausa|⏸ Pause|⏸ 暂停|⏸ रोकें|⏸ Pausar|⏸ Пауза
 ما قدرت أشغّل الرابط|Couldn't play the link|No se pudo reproducir el enlace|Impossible de lire le lien|无法播放该链接|लिंक नहीं चला|Não foi possível reproduzir o link|Не удалось воспроизвести ссылку
 الرابط ما يشتغل كفيديو، جرّبه كصفحة|This link doesn't play as a video, try it as a page|Este enlace no se reproduce como vídeo, pruébalo como página|Ce lien ne se lit pas en vidéo, essaie-le comme page|此链接无法作为视频播放，请作为页面尝试|यह लिंक वीडियो की तरह नहीं चलता, पेज की तरह आज़माएँ|Este link não toca como vídeo, tente como página|Ссылка не воспроизводится как видео, попробуйте как страницу
+إذا ما ظهرت الحلقة فوق، الموقع يمنع العرض داخل QASI: افتحها بـ ↗|If the episode doesn't show above, the site blocks playing inside QASI: open it with ↗|Si el episodio no aparece arriba, el sitio no permite verlo dentro de QASI: ábrelo con ↗|Si l'épisode n'apparaît pas au-dessus, le site bloque la lecture dans QASI : ouvre-le avec ↗|如果上方没有显示，该网站禁止在 QASI 内播放：用 ↗ 打开|अगर ऊपर एपिसोड नहीं दिखे, तो साइट QASI के अंदर चलने नहीं देती: ↗ से खोलें|Se o episódio não aparecer acima, o site bloqueia dentro do QASI: abra com ↗|Если серия не видна выше, сайт запрещает показ внутри QASI: откройте через ↗
 `;
   var D = {}, PRE = {};
   ORDER.forEach(function(l){ D[l] = {}; PRE[l] = []; });
@@ -4508,10 +4513,14 @@ function wBuild(pl, v){
     pl.classList.add('web');
     const vc = { p:false, pos:0, lt:Date.now() }, cur = () => vc.p ? vc.pos + (Date.now() - vc.lt) / 1000 : vc.pos;
     let host = ''; try{ host = new URL(v.url).hostname.replace(/^www\./, ''); }catch(_){}
-    const box = mk('div', 'wweb'), dom = mk('div', 'wwdom', '🌐 ' + host), op = mk('button', 'ghost wwopen', 'افتح الصفحة ↗'), clk = mk('div', 'wwclk', '0:00'), hint = mk('div', 'wwhint', 'شغّل الحلقة عندك على نفس الوقت اللي فوق'), bt = mk('div', 'wwbtns');
-    dom.setAttribute('data-noi18n', ''); clk.setAttribute('data-noi18n', '');
-    const bm = mk('button', 'ghost', '−10'), bp = mk('button', 'wwgo', '▶ ابدأ'), bf = mk('button', 'ghost', '+10'); bm.type = bp.type = bf.type = op.type = 'button'; bt.append(bm, bp, bf);
-    box.append(dom, op, clk, hint, bt); pl.append(box);
+    const fr = mk('div', 'wwfr'), ifr = document.createElement('iframe');
+    ifr.src = v.url; ifr.setAttribute('allowfullscreen', ''); ifr.allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture';
+    ifr.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-presentation allow-forms'); ifr.referrerPolicy = 'no-referrer'; ifr.loading = 'eager';
+    const cdv = mk('div', 'wwcd'); cdv.setAttribute('data-noi18n', ''); fr.append(ifr, cdv); pl.before(fr);
+    const box = mk('div', 'wweb'), dom = mk('div', 'wwdom', '🌐 ' + host), op = mk('button', 'ghost wwopen', '↗'), clk = mk('div', 'wwclk', '0:00'), hint = mk('div', 'wwhint', 'إذا ما ظهرت الحلقة فوق، الموقع يمنع العرض داخل QASI: افتحها بـ ↗'), bt = mk('div', 'wwbtns');
+    dom.setAttribute('data-noi18n', ''); clk.setAttribute('data-noi18n', ''); op.title = 'افتح الصفحة ↗';
+    const bm = mk('button', 'ghost', '−10'), bp = mk('button', 'wwgo', '▶ ابدأ'), bf = mk('button', 'ghost', '+10'); bm.type = bp.type = bf.type = op.type = 'button'; bt.append(bm, bp, bf, op);
+    box.append(clk, bt, hint); pl.append(box);
     op.onclick = () => { try{ window.open(v.url, '_blank', 'noopener'); }catch(_){ location.href = v.url; } };
     const act = fn => { if(!WS || !WS.ok){ toast(Q.t('استنى صديقك يوافق')); return; } fn(); wPush(); };
     bp.onclick = () => act(() => { if(vc.p){ vc.pos = cur(); vc.p = false; } else { vc.pos = Math.max(0, cur()) - 3; vc.lt = Date.now(); vc.p = true; } });
@@ -4521,13 +4530,13 @@ function wBuild(pl, v){
     let lastCd = null;
     const tick = () => {
       if(!pl.isConnected) return; const c = cur();
-      if(vc.p && c < 0){ const n = Math.ceil(-c); clk.classList.add('cd'); if(n !== lastCd){ lastCd = n; clk.textContent = String(n); clk.style.animation = 'none'; void clk.offsetWidth; clk.style.animation = ''; } }
-      else { if(lastCd !== null){ lastCd = null; clk.classList.remove('cd'); if(vc.p){ try{ if(navigator.vibrate) navigator.vibrate(60); }catch(_){} } } clk.textContent = fmt(c); }
+      if(vc.p && c < 0){ const n = Math.ceil(-c); clk.classList.add('cd'); if(n !== lastCd){ lastCd = n; clk.textContent = String(n); cdv.textContent = String(n); cdv.classList.add('on'); [clk, cdv].forEach(e => { e.style.animation = 'none'; void e.offsetWidth; e.style.animation = ''; }); } }
+      else { if(lastCd !== null){ lastCd = null; clk.classList.remove('cd'); cdv.classList.remove('on'); if(vc.p){ try{ if(navigator.vibrate) navigator.vibrate(60); }catch(_){} } } clk.textContent = fmt(c); }
       bp.textContent = Q.t(vc.p ? '⏸ وقف' : '▶ ابدأ'); box.classList.toggle('on', vc.p && c >= 0);
       requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
-    wP = { cur, playing:() => vc.p, play:() => { if(!vc.p){ vc.pos = cur(); vc.lt = Date.now(); vc.p = true; } }, pause:() => { vc.pos = cur(); vc.p = false; }, seek:t => { vc.pos = t; vc.lt = Date.now(); }, kill:() => {} };
+    wP = { cur, playing:() => vc.p, play:() => { if(!vc.p){ vc.pos = cur(); vc.lt = Date.now(); vc.p = true; } }, pause:() => { vc.pos = cur(); vc.p = false; }, seek:t => { vc.pos = t; vc.lt = Date.now(); }, kill:() => { try{ ifr.src = 'about:blank'; fr.remove(); }catch(_){} } };
     setTimeout(() => { if(WS && WS.st) wApply(WS.st, false); }, 0);
   } else {
     pl.classList.toggle('au', !!v.au);
