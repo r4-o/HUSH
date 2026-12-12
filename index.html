@@ -1252,6 +1252,7 @@
   .wlpad .wllocal{margin:0;width:100%;border-radius:14px}
   .wvpl.loc.pick{aspect-ratio:auto;background:rgba(var(--w),.05);border:1px solid var(--edge);box-shadow:none;display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 14px;text-align:center}
   .wvpl.loc.pick .wwhint{margin:0}
+  .wlocerr{margin:8px 4px 0;color:#ff8a80;font-size:13px;line-height:1.6;text-align:center}
   .wvpl.loc.pick b{font-size:14px;word-break:break-all}
   .wvpl.loc.pick button{width:auto;margin:4px 0 0;padding:10px 18px;border-radius:99px}
   .wvpl.web{aspect-ratio:auto;background:rgba(var(--w),.05);border:1px solid var(--edge);box-shadow:none;margin-top:8px;border-radius:18px}
@@ -1259,6 +1260,14 @@
   .wwfr iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#000}
   .wwcd{position:absolute;inset:0;display:none;place-items:center;background:rgba(0,0,0,.55);color:#fff;font-size:92px;font-weight:900;pointer-events:none;animation:wwPop .9s ease both}
   .wwcd.on{display:grid}
+  .wwflash{position:absolute;inset:0;display:none;place-items:center;background:rgba(31,191,106,.78);color:#fff;font-size:30px;font-weight:900;pointer-events:none}
+  .wwflash.on{display:grid;animation:wwFlash 1.7s ease both}
+  @keyframes wwFlash{0%{opacity:0;transform:scale(1.15)}12%{opacity:1;transform:scale(1)}70%{opacity:1}100%{opacity:0}}
+  .wwpause{position:absolute;left:10px;right:10px;bottom:10px;display:none;padding:10px 14px;border-radius:14px;background:rgba(255,59,48,.92);color:#fff;font-size:14px;font-weight:800;text-align:center;pointer-events:none}
+  .wwpause.on{display:block;animation:flup .25s ease-out both}
+  .wwrd{font-size:13px;color:var(--muted);min-height:16px}
+  .wwbtns .wwgo.wait{opacity:.75;font-size:12.5px}
+
   .wweb{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 12px;text-align:center}
   .wwdom{font-size:13px;color:var(--muted);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .wweb .wwopen{width:auto;margin:0;padding:8px 18px;font-size:14px;border-radius:99px}
@@ -2343,6 +2352,14 @@ Firebase رفض الحذف: انشر القواعد الجديدة rules23|Fireb
 لازم تكون نفس الحلقة اللي عند صاحبك:|It must be the same episode your friend has:|Debe ser el mismo episodio que tiene tu amigo:|Ce doit être le même épisode que ton ami :|必须和好友的是同一集：|यह वही एपिसोड होना चाहिए जो आपके दोस्त के पास है:|Precisa ser o mesmo episódio do seu amigo:|Это должна быть та же серия, что у друга:
 اسم الملف مختلف، تأكد إنها نفس الحلقة|The file name is different, make sure it's the same episode|El nombre del archivo es distinto, asegúrate de que sea el mismo episodio|Le nom du fichier est différent, vérifie que c'est le même épisode|文件名不同，请确认是同一集|फ़ाइल का नाम अलग है, पक्का करें कि वही एपिसोड है|O nome do arquivo é diferente, confirme que é o mesmo episódio|Имя файла другое, убедитесь, что это та же серия
 جوالك ما يقدر يشغّل هذا الملف|Your phone can't play this file|Tu móvil no puede reproducir este archivo|Ton téléphone ne peut pas lire ce fichier|你的手机无法播放此文件|आपका फ़ोन यह फ़ाइल नहीं चला सकता|Seu celular não consegue reproduzir este arquivo|Ваш телефон не может воспроизвести этот файл
+▶ شغّل الحين!|▶ Play now!|▶ ¡Dale play ya!|▶ Lance maintenant !|▶ 现在播放！|▶ अभी चलाएँ!|▶ Dê play agora!|▶ Включай сейчас!
+وقّف ⏸ وقّف حلقتك عند|paused ⏸ pause yours at|pausó ⏸ pausa el tuyo en|a mis en pause ⏸ mets le tien en pause à|暂停了 ⏸ 请在此处暂停：|ने रोका ⏸ अपना यहाँ रोकें:|pausou ⏸ pause o seu em|поставил паузу ⏸ поставьте свою на
+أنت|You|Tú|Toi|你|आप|Você|Вы
+صاحبك|Your friend|Tu amigo|Ton ami|好友|आपका दोस्त|Seu amigo|Друг
+✓ جاهز|✓ Ready|✓ Listo|✓ Prêt|✓ 准备好了|✓ तैयार|✓ Pronto|✓ Готов
+بانتظار صاحبك… (إلغاء)|Waiting for your friend… (cancel)|Esperando a tu amigo… (cancelar)|En attente de ton ami… (annuler)|等待好友…（取消）|दोस्त का इंतज़ार… (रद्द करें)|Aguardando seu amigo… (cancelar)|Ждём друга… (отмена)
+جوالك ما يشغّل ملفات MKV / AVI. حوّلها لـ MP4 أول|Your phone can't play MKV / AVI files. Convert to MP4 first|Tu móvil no reproduce MKV / AVI. Conviértelo a MP4 primero|Ton téléphone ne lit pas les MKV / AVI. Convertis en MP4 d'abord|你的手机无法播放 MKV / AVI，请先转换为 MP4|आपका फ़ोन MKV / AVI नहीं चलाता। पहले MP4 में बदलें|Seu celular não reproduz MKV / AVI. Converta para MP4 primeiro|Телефон не воспроизводит MKV / AVI. Сначала конвертируйте в MP4
+حوّله لـ MP4 (H.264) وجرّب مرة ثانية|Convert it to MP4 (H.264) and try again|Conviértelo a MP4 (H.264) e inténtalo de nuevo|Convertis-le en MP4 (H.264) et réessaie|转换为 MP4 (H.264) 后再试|इसे MP4 (H.264) में बदलकर फिर आज़माएँ|Converta para MP4 (H.264) e tente de novo|Конвертируйте в MP4 (H.264) и попробуйте снова
 `;
   var D = {}, PRE = {};
   ORDER.forEach(function(l){ D[l] = {}; PRE[l] = []; });
@@ -4494,11 +4511,12 @@ async function wOpen(room){
     if(!WS || WS.room !== room) return;
     if(!v || v.end){ const was = WS.ok; wClose(false); toast(Q.t(!v || was ? 'انتهت المشاهدة' : 'صديقك ما قبل الدعوة')); return; }
     const fr = v.a === me.uid ? v.b : v.a;
-    if(!WS.fr){ WS.fr = fr; wNameOf(fr).then(d => { if(!WS || WS.fr !== fr) return; o.querySelector('.wvn b').textContent = d.name || '—'; const av = o.querySelector('.wvav'); av.textContent = ''; av.append(avatarEl(fr, d.name || '', 'sm')); }); }
+    if(!WS.fr){ WS.fr = fr; wNameOf(fr).then(d => { if(!WS || WS.fr !== fr) return; WS.fn = d.name || ''; o.querySelector('.wvn b').textContent = d.name || '—'; const av = o.querySelector('.wvav'); av.textContent = ''; av.append(avatarEl(fr, d.name || '', 'sm')); }); }
     WS.ok = !!v.ok; WS.host = v.a === me.uid;
     o.querySelector('.wvn span').textContent = Q.t(WS.ok ? 'تشاهدون مع بعض 👥' : 'بانتظار الموافقة…');
     o.querySelector('.wvtitle').textContent = v.title || '';
     if(!WS.built){ WS.built = true; wBuild(o.querySelector('.wvpl'), v); }
+    if(WS.hook) try{ WS.hook(v); }catch(_){}
     if(v.st && (!WS.st || v.st.at !== WS.st.at || v.st.by !== WS.st.by)){ WS.st = v.st; if(v.st.by !== me.uid) wApply(v.st, false); }
     wMsgs(o.querySelector('.wvchat'), v.m || {});
   }, () => { if(WS && WS.room === room){ wClose(false); toast(Q.t('انتهت المشاهدة')); } });
@@ -4528,14 +4546,30 @@ function wBuild(pl, v){
     const fr = mk('div', 'wwfr'), ifr = document.createElement('iframe');
     ifr.src = v.url; ifr.setAttribute('allowfullscreen', ''); ifr.allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture';
     ifr.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-presentation allow-forms'); ifr.referrerPolicy = 'no-referrer'; ifr.loading = 'eager';
-    const cdv = mk('div', 'wwcd'); cdv.setAttribute('data-noi18n', ''); fr.append(ifr, cdv); pl.before(fr);
+    const cdv = mk('div', 'wwcd'); cdv.setAttribute('data-noi18n', ''); const gov = mk('div', 'wwflash', '▶ شغّل الحين!'), pav = mk('div', 'wwpause'); fr.append(ifr, cdv, gov, pav); pl.before(fr);
     const box = mk('div', 'wweb'), dom = mk('div', 'wwdom', '🌐 ' + host), op = mk('button', 'ghost wwopen', '↗'), clk = mk('div', 'wwclk', '0:00'), hint = mk('div', 'wwhint', 'إذا ما ظهرت الحلقة فوق، الموقع يمنع العرض داخل QASI: افتحها بـ ↗'), bt = mk('div', 'wwbtns');
     dom.setAttribute('data-noi18n', ''); clk.setAttribute('data-noi18n', ''); op.title = 'افتح الصفحة ↗';
     const bm = mk('button', 'ghost', '−10'), bp = mk('button', 'wwgo', '▶ ابدأ'), bf = mk('button', 'ghost', '+10'); bm.type = bp.type = bf.type = op.type = 'button'; bt.append(bm, bp, bf, op);
     box.append(clk, bt, hint); pl.append(box);
     op.onclick = () => { try{ window.open(v.url, '_blank', 'noopener'); }catch(_){ location.href = v.url; } };
     const act = fn => { if(!WS || !WS.ok){ toast(Q.t('استنى صديقك يوافق')); return; } fn(); wPush(); };
-    bp.onclick = () => act(() => { if(vc.p){ vc.pos = cur(); vc.p = false; } else { vc.pos = Math.max(0, cur()) - 3; vc.lt = Date.now(); vc.p = true; } });
+    let rd = {}, prevP = false, pavT = 0; const room = WS.room, rdl = mk('div', 'wwrd');
+    box.insertBefore(rdl, hint);
+    const start = () => { vc.pos = Math.max(0, cur()) - 3; vc.lt = Date.now(); vc.p = true; wPush(); };
+    bp.onclick = () => {
+      if(!WS || !WS.ok){ toast(Q.t('استنى صديقك يوافق')); return; }
+      if(vc.p){ vc.pos = cur(); vc.p = false; wPush(); return; }
+      set(R('watch/' + room + '/rd/' + me.uid), rd[me.uid] ? null : true).catch(() => toast(Q.t('ما انرسلت')));
+    };
+    WS.hook = v => {
+      rd = v.rd || {}; const st = v.st;
+      if(prevP && st && !st.p && st.by !== me.uid){
+        pav.textContent = (WS.fn || '') + ' ' + Q.t('وقّف ⏸ وقّف حلقتك عند') + ' ' + fmt(st.pos); pav.classList.add('on'); clearTimeout(pavT); pavT = setTimeout(() => pav.classList.remove('on'), 3500);
+        try{ if(navigator.vibrate) navigator.vibrate([40, 50, 40]); }catch(_){}
+      }
+      prevP = !!(st && st.p);
+      if(WS.host && !vc.p && v.a && v.b && rd[v.a] && rd[v.b]){ start(); set(R('watch/' + room + '/rd'), null).catch(() => {}); }
+    };
     bm.onclick = () => act(() => { vc.pos = Math.max(0, cur() - 10); vc.lt = Date.now(); });
     bf.onclick = () => act(() => { vc.pos = Math.max(0, cur()) + 10; vc.lt = Date.now(); });
     const fmt = t => { t = Math.max(0, Math.floor(t)); const h = Math.floor(t / 3600), mm = Math.floor(t % 3600 / 60), ss = t % 60; return (h ? h + ':' + String(mm).padStart(2, '0') : mm) + ':' + String(ss).padStart(2, '0'); };
@@ -4543,8 +4577,9 @@ function wBuild(pl, v){
     const tick = () => {
       if(!pl.isConnected) return; const c = cur();
       if(vc.p && c < 0){ const n = Math.ceil(-c); clk.classList.add('cd'); if(n !== lastCd){ lastCd = n; clk.textContent = String(n); cdv.textContent = String(n); cdv.classList.add('on'); [clk, cdv].forEach(e => { e.style.animation = 'none'; void e.offsetWidth; e.style.animation = ''; }); } }
-      else { if(lastCd !== null){ lastCd = null; clk.classList.remove('cd'); cdv.classList.remove('on'); if(vc.p){ try{ if(navigator.vibrate) navigator.vibrate(60); }catch(_){} } } clk.textContent = fmt(c); }
-      bp.textContent = Q.t(vc.p ? '⏸ وقف' : '▶ ابدأ'); box.classList.toggle('on', vc.p && c >= 0);
+      else { if(lastCd !== null){ lastCd = null; clk.classList.remove('cd'); cdv.classList.remove('on'); if(vc.p){ gov.classList.remove('on'); void gov.offsetWidth; gov.classList.add('on'); setTimeout(() => gov.classList.remove('on'), 1700); try{ if(navigator.vibrate) navigator.vibrate([90, 60, 90]); }catch(_){} } } clk.textContent = fmt(c); }
+      bp.textContent = Q.t(vc.p ? '⏸ وقف' : rd[me.uid] ? 'بانتظار صاحبك… (إلغاء)' : '✓ جاهز'); bp.classList.toggle('wait', !vc.p && !!rd[me.uid]);
+      { const t = vc.p ? '' : Q.t('أنت') + ' ' + (rd[me.uid] ? '✓' : '…') + '   ·   ' + ((WS && WS.fn) || Q.t('صاحبك')) + ' ' + (WS && WS.fr && rd[WS.fr] ? '✓' : '…'); if(rdl.textContent !== t) rdl.textContent = t; } box.classList.toggle('on', vc.p && c >= 0);
       requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
@@ -4556,7 +4591,7 @@ function wBuild(pl, v){
       pl.classList.remove('pick'); pl.textContent = ''; const tap = mk('div', 'wvtap', '▶ اضغط للمزامنة'); tap.onclick = () => { tap.classList.remove('on'); if(WS && WS.st) wApply(WS.st, true); else if(wP) wP.play(); }; pl.append(tap);
       const url = URL.createObjectURL(f), m = document.createElement('video');
       m.src = url; m.controls = true; m.playsInline = true; m.setAttribute('playsinline', ''); m.preload = 'auto'; pl.append(m);
-      m.addEventListener('error', () => toast(Q.t('جوالك ما يقدر يشغّل هذا الملف')), { once:true });
+      m.addEventListener('error', () => { const ln = mk('div', 'wwhint wlocerr', Q.t('جوالك ما يقدر يشغّل هذا الملف') + (/\.mkv$/i.test(f.name) ? ' (MKV)' : '') + '. ' + Q.t('حوّله لـ MP4 (H.264) وجرّب مرة ثانية')); pl.after(ln); toast(Q.t('جوالك ما يقدر يشغّل هذا الملف')); }, { once:true });
       ['play', 'pause', 'seeked', 'ended'].forEach(ev => m.addEventListener(ev, onLocal));
       m.addEventListener('loadedmetadata', () => { if(WS && WS.st) wApply(WS.st, false); }, { once:true });
       wP = { cur:() => m.currentTime || 0, playing:() => !m.paused && !m.ended, play:() => { const r = m.play(); if(r && r.catch) r.catch(() => wNeedTap()); }, pause:() => m.pause(), seek:t => { try{ m.currentTime = Math.max(0, t); }catch(_){} }, kill:() => { try{ m.pause(); m.removeAttribute('src'); m.load(); URL.revokeObjectURL(url); }catch(_){} } };
@@ -4567,7 +4602,7 @@ function wBuild(pl, v){
       const inp = mk('input'); inp.type = 'file'; inp.accept = 'video/*'; inp.hidden = true;
       const b = mk('button', '', '📁 اختر الحلقة من ملفاتك'), nm = mk('b', '', v.title || ''), t = mk('p', 'wwhint', 'لازم تكون نفس الحلقة اللي عند صاحبك:');
       nm.setAttribute('data-noi18n', ''); b.type = 'button'; b.onclick = () => inp.click();
-      inp.onchange = () => { const f = inp.files[0]; if(!f) return; if(v.title && f.name !== v.title) toast(Q.t('اسم الملف مختلف، تأكد إنها نفس الحلقة')); mount(f); };
+      inp.onchange = () => { const f = inp.files[0]; if(!f) return; let nn = f.name; try{ nn = decodeURIComponent(f.name); }catch(_){} if(v.title && nn !== v.title && f.name !== v.title) toast(Q.t('اسم الملف مختلف، تأكد إنها نفس الحلقة')); mount(f); };
       pl.append(inp, mk('div', 'wlic', '🎞'), t, nm, b);
     }
   } else {
@@ -4645,8 +4680,10 @@ function wLink(to){
   lf.onclick = () => lfi.click();
   lfi.onchange = () => {
     const f = lfi.files[0]; lfi.value = ''; if(!f) return; inp.value = ''; tk++; prev.textContent = '';
-    cur = { kind:'local', title:f.name.slice(0, 80), file:f };
-    const ic = mk('div', 'wlic', '🎞'), tx = mk('div', 'wltx'), hb = mk('b', '', f.name), sm = mk('span', '', 'ملف من جوالك: صاحبك يختار نفس الحلقة من جواله، ويتزامن تلقائي');
+    let nice = f.name; try{ nice = decodeURIComponent(f.name); }catch(_){}
+    if(!document.createElement('video').canPlayType(f.type || (/\.mkv$/i.test(f.name) ? 'video/x-matroska' : 'video/mp4')) && /\.(mkv|avi|wmv|flv)$/i.test(f.name)){ prev.append(mk('p', 'wlbad', 'جوالك ما يشغّل ملفات MKV / AVI. حوّلها لـ MP4 أول')); return; }
+    cur = { kind:'local', title:nice.slice(0, 80), file:f };
+    const ic = mk('div', 'wlic', '🎞'), tx = mk('div', 'wltx'), hb = mk('b', '', nice), sm = mk('span', '', 'ملف من جوالك: صاحبك يختار نفس الحلقة من جواله، ويتزامن تلقائي');
     hb.setAttribute('data-noi18n', ''); tx.append(hb, sm); prev.append(ic, tx); go.disabled = false;
   };
   paste.onclick = async () => { try{ inp.value = await navigator.clipboard.readText(); check(); }catch(_){ toast(Q.t('الصق الرابط بإيدك')); inp.focus(); } };
